@@ -321,7 +321,6 @@ private struct CalendarMonthView: View {
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
             .accessibilityHint(Text("Показать сессии за день"))
             .accessibilityIdentifier("history.calendar.day")
         } else {
