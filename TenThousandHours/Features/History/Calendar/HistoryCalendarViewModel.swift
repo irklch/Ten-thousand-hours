@@ -72,8 +72,11 @@ final class HistoryCalendarViewModel {
     }
 
     /// Расширяет диапазон месяцев, когда на экране появляется месяц у его края.
-    func monthDidAppear(_ index: Int) {
-        if index - monthRange.lowerBound < Self.preloadThreshold {
+    /// - Parameter extendsBackward: `false` во время программной прокрутки (например, системного
+    ///   «наверх» по повторному тапу на таб): иначе каждая новая порция прошлых месяцев снова
+    ///   отодвигает верх, прокрутка не заканчивается и приложение зависает.
+    func monthDidAppear(_ index: Int, extendsBackward: Bool = true) {
+        if extendsBackward, index - monthRange.lowerBound < Self.preloadThreshold {
             monthRange = (monthRange.lowerBound - Self.pageSize)...monthRange.upperBound
         }
         if monthRange.upperBound - index < Self.preloadThreshold {

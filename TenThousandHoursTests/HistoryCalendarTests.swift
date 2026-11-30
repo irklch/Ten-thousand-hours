@@ -157,4 +157,21 @@ final class HistoryCalendarTests: XCTestCase {
         XCTAssertEqual(viewModel.monthRange.upperBound, current + radius + page)
         XCTAssertEqual(viewModel.month(at: viewModel.monthRange.upperBound).year, 2026)
     }
+
+    @MainActor
+    func testProgrammaticScrollDoesNotExtendRangeBackward() throws {
+        let storage = try TestStorage.inMemory()
+        let clock = TestClock(date(2024, 1, 15))
+        let store = TrackingStore(repository: storage.repository, now: clock.provider())
+        let viewModel = HistoryCalendarViewModel(store: store, calendar: calendar, now: clock.provider())
+        let initialRange = viewModel.monthRange
+
+        // Системная прокрутка к началу не должна бесконечно отодвигать верх календаря.
+        viewModel.monthDidAppear(initialRange.lowerBound, extendsBackward: false)
+        XCTAssertEqual(viewModel.monthRange, initialRange)
+
+        // После её завершения пользователь снова может листать в прошлое.
+        viewModel.monthDidAppear(initialRange.lowerBound)
+        XCTAssertEqual(viewModel.monthRange.lowerBound, initialRange.lowerBound - HistoryCalendarViewModel.pageSize)
+    }
 }

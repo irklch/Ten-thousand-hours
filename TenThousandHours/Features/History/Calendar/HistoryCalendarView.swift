@@ -7,6 +7,7 @@ struct HistoryCalendarView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var viewModel: HistoryCalendarViewModel?
     @State private var scrolledMonth: Int?
+    @State private var isProgrammaticScroll = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,12 +17,24 @@ struct HistoryCalendarView: View {
                     LazyVStack(spacing: 0) {
                         ForEach(viewModel.monthIndices, id: \.self) { index in
                             CalendarMonthView(month: viewModel.month(at: index), viewModel: viewModel)
-                                .onAppear { viewModel.monthDidAppear(index) }
+                                .onAppear {
+                                    viewModel.monthDidAppear(index, extendsBackward: !isProgrammaticScroll)
+                                }
                         }
                     }
                     .scrollTargetLayout()
+                    // У бесконечного календаря нет «верха»: системная прокрутка к началу
+                    // (тап по статус-бару, повторный тап на таб) для него отключена.
+                    .background(ScrollsToTopDisabler())
                 }
                 .scrollPosition(id: $scrolledMonth, anchor: .top)
+                .modifier(ScrollPhaseTracker { isAnimating in
+                    isProgrammaticScroll = isAnimating
+                    // После программной прокрутки догружаем прошлые месяцы, если остановились у края.
+                    if !isAnimating, let scrolledMonth {
+                        viewModel.monthDidAppear(scrolledMonth)
+                    }
+                })
                 // Позицию задаём после появления ScrollView, когда ленивый стек уже знает размеры.
                 .onAppear { scrolledMonth = viewModel.currentMonthIndex }
                 .accessibilityIdentifier("history.calendar")
@@ -64,6 +77,46 @@ struct HistoryCalendarView: View {
     }
 }
 
+/// Сообщает, идёт ли сейчас программная (не пользовательская) прокрутка. До iOS 18 фаза
+/// прокрутки недоступна, и защиту обеспечивает только `ScrollsToTopDisabler`.
+private struct ScrollPhaseTracker: ViewModifier {
+    let onChange: (_ isAnimating: Bool) -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollPhaseChange { _, phase in
+                onChange(phase == .animating)
+            }
+        } else {
+            content
+        }
+    }
+}
+
+/// Находит `UIScrollView`, внутри которого лежит, и выключает у него `scrollsToTop`.
+private struct ScrollsToTopDisabler: UIViewRepresentable {
+    func makeUIView(context: Context) -> ProbeView {
+        ProbeView()
+    }
+
+    func updateUIView(_ uiView: ProbeView, context: Context) {}
+
+    final class ProbeView: UIView {
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            isUserInteractionEnabled = false
+            var view = superview
+            while let current = view {
+                if let scrollView = current as? UIScrollView {
+                    scrollView.scrollsToTop = false
+                    return
+                }
+                view = current.superview
+            }
+        }
+    }
+}
+
 private struct WeekdayHeader: View {
     let calendar: ActivityCalendar
 
@@ -94,7 +147,8 @@ private struct CalendarMonthView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: viewModel.title(for: month))
                 .appTextStyle(.progress)
-                .foregroundStyle(AppColor.primaryText)
+                // Текущий месяц выделяется акцентным цветом, как в системном календаре.
+                .foregroundStyle(month.id == viewModel.currentMonthIndex ? AppColor.calendarAccent : AppColor.primaryText)
                 .padding(.horizontal, AppSpacing.large)
                 .padding(.top, AppSpacing.large)
                 .padding(.bottom, AppSpacing.small)
@@ -153,13 +207,16 @@ private struct CalendarDayCell: View {
                 .frame(width: circleDiameter, height: circleDiameter)
                 .background {
                     if isToday {
-                        Circle().fill(AppColor.primaryText)
+                        Circle().fill(AppColor.calendarAccent)
                     }
                 }
 
             // Место под индикатор есть всегда, чтобы высота ячеек не менялась.
-            ProgressDot(isActive: true, diameter: 6)
+            Circle()
+                .fill(AppColor.calendarActivityDot)
+                .frame(width: 6, height: 6)
                 .opacity(hasActivity ? 1 : 0)
+                .accessibilityHidden(true)
         }
         .padding(.top, AppSpacing.small / 2)
         .padding(.bottom, AppSpacing.small)

@@ -23,21 +23,7 @@ struct HistoryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
             .navigationTitle("История")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    HistoryDisplayModePicker(mode: $displayMode)
-                }
-                // Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isAddingSession = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel(Text("Добавить сессию"))
-                    .accessibilityIdentifier("history.add")
-                }
-            }
+            .toolbar { toolbarContent }
             .sheet(isPresented: $isAddingSession) {
                 AddSessionView(viewModel: AddSessionViewModel(store: store))
             }
@@ -47,6 +33,41 @@ struct HistoryView: View {
             model.reload()
             viewModel = model
         }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            // У сегментного переключателя своя подложка; общий фон Liquid Glass поверх неё
+            // давал двойной контур, поэтому для переключателя он скрыт.
+            ToolbarItem(placement: .topBarTrailing) {
+                HistoryDisplayModePicker(mode: $displayMode)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            // Разделитель выносит «плюс» в отдельное облако.
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            ToolbarItem(placement: .topBarTrailing) {
+                addButton
+            }
+        } else {
+            ToolbarItem(placement: .topBarTrailing) {
+                HistoryDisplayModePicker(mode: $displayMode)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                addButton
+            }
+        }
+    }
+
+    /// Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
+    private var addButton: some View {
+        Button {
+            isAddingSession = true
+        } label: {
+            Image(systemName: "plus")
+        }
+        .accessibilityLabel(Text("Добавить сессию"))
+        .accessibilityIdentifier("history.add")
     }
 
     @ViewBuilder
