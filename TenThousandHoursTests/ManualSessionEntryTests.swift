@@ -101,6 +101,28 @@ final class ManualSessionEntryTests: XCTestCase {
         XCTAssertEqual(store.totalSeconds, 2_700 + 600)
     }
 
+    @MainActor
+    func testManualEntryMarksDayInActivityCalendar() throws {
+        let storage = try TestStorage.inMemory()
+        let clock = TestClock()
+        let store = TrackingStore(repository: storage.repository, now: clock.provider())
+        store.restore()
+        let calendarModel = HistoryCalendarViewModel(store: store, now: clock.provider())
+        calendarModel.reload()
+        let twoDaysAgo = clock.now.addingTimeInterval(-2 * day)
+        let markedDay = calendarModel.calendar.day(containing: twoDaysAgo)
+        XCTAssertFalse(calendarModel.hasActivity(on: markedDay))
+
+        let viewModel = makeViewModel(store: store, clock: clock)
+        viewModel.date = twoDaysAgo
+        viewModel.input.minutes = "30"
+        XCTAssertTrue(viewModel.save())
+
+        // Календарь перечитывается по тому же `sessionsRevision`, что и список.
+        calendarModel.reload()
+        XCTAssertTrue(calendarModel.hasActivity(on: markedDay))
+    }
+
     // MARK: - Валидация
 
     @MainActor

@@ -3,21 +3,31 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(TrackingStore.self) private var store
     @State private var viewModel: HistoryViewModel?
+    @AppStorage(HistoryDisplayMode.storageKey) private var displayMode = HistoryDisplayMode.defaultMode
     @State private var isAddingSession = false
 
     var body: some View {
         NavigationStack {
             Group {
-                if let viewModel {
-                    content(viewModel)
-                } else {
-                    AppColor.background
+                switch displayMode {
+                case .list:
+                    if let viewModel {
+                        content(viewModel)
+                    } else {
+                        AppColor.background
+                    }
+                case .calendar:
+                    HistoryCalendarView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
             .navigationTitle("История")
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    HistoryDisplayModePicker(mode: $displayMode)
+                }
+                // Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isAddingSession = true

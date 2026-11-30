@@ -72,6 +72,13 @@ TenThousandHoursUITests/    UI-тесты; WidgetUITests — проверка в
 - Поля длительности — общий `SessionDurationFields` для добавления и редактирования: пустое поле означает `0` и показывает placeholder `0`; нулевое значение очищается при фокусе и после его потери; ввод фильтруется до цифр без лишних ведущих нулей (`SessionDurationInput.sanitized`).
 - Ручное добавление: кнопка `plus` в навбаре истории → sheet `AddSessionView` (нативный `DatePicker` без будущих дат + те же поля). Сохранение — `TrackingStore.addCompletedSession` → `SessionRepository.createCompletedSession` под той же межпроцессной блокировкой: обычная завершённая `Session` с `startDate` = начало выбранного дня в локальном часовом поясе и `endDate = startDate + durationSeconds`. Дальше — та же цепочка, что после правки длительности (пересчёт прогресса, `sessionsRevision`, виджеты); активная сессия не затрагивается. Отдельного признака «ручная» нет: запись сортируется, редактируется и учитывается как любая другая.
 
+### Календарь активности
+
+- Переключатель «Список / Календарь» (`HistoryDisplayModePicker`, segmented в правой части навбара). Режим хранится в `@AppStorage("history.displayMode")` (стандартные `UserDefaults` приложения, не App Group), по умолчанию — список.
+- `ActivityCalendar` — чистые расчёты через `Calendar`/`DateComponents`: григорианский календарь, локаль `ru_RU`, `firstWeekday = 2`, часовой пояс устройства. Месяц идентифицируется индексом `год * 12 + месяц - 1`, сетка (`CalendarMonth.weeks`) строится на лету только для видимых месяцев.
+- `HistoryCalendarViewModel` держит диапазон индексов (±12 месяцев от текущего) и расширяет его порциями по 12, когда в `LazyVStack` появляется месяц в 3 месяцах от края. Позиция прокрутки — `scrollPosition(id:)`, поэтому при добавлении месяцев сверху экран не прыгает.
+- Дни активности — `Set<CalendarDay>` по дате начала завершённых сессий и текущей активной (`TrackingStore.activeSession()`); строится один раз на перезагрузку, ячейка только проверяет вхождение. Перезагрузка — по `sessionsRevision` и `isRunning` (Start не меняет `sessionsRevision`). Отдельного хранилища нет, нажатия на дни не обрабатываются.
+
 ## Виджеты, App Intents и App Group (этап 6)
 
 - **Одно хранилище.** В production есть ровно одна база SwiftData: `<App Group group.com.irklch.TenThousandHours>/Library/Application Support/TenThousandHours.store`. Её URL и схему задаёт только `ModelContainerFactory`; приложение (`TrackingStore.open`) и виджет/intents (`SharedTracking`) открывают один и тот же файл — каждый процесс своим `ModelContainer`. Других баз, резервных копий и переключения между хранилищами нет. In-memory и временные файлы используются только в тестах, Preview и UI-тестах.
