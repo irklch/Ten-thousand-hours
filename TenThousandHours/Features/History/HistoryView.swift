@@ -23,6 +23,8 @@ struct HistoryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
             .modifier(HiddenNavigationTitle(title: "История"))
+            // Без этого корневой экран получает большой заголовок, который дублирует надпись в тулбаре.
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
             .sheet(isPresented: $isAddingSession) {
                 AddSessionView(viewModel: AddSessionViewModel(store: store))
