@@ -4,6 +4,7 @@ import SwiftUI
 /// Только отображение — дни не выбираются и не реагируют на нажатия.
 struct HistoryCalendarView: View {
     @Environment(TrackingStore.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
     @State private var viewModel: HistoryCalendarViewModel?
     @State private var scrolledMonth: Int?
 
@@ -36,6 +37,24 @@ struct HistoryCalendarView: View {
             let model = viewModel ?? HistoryCalendarViewModel(store: store)
             model.reload()
             viewModel = model
+        }
+        // Без таймеров: сегодняшний день пересчитывается при каждом возврате в приложение.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                viewModel?.refreshToday()
+            }
+        }
+        // То же сообщение, что и в режиме списка; закрытие повторяет чтение.
+        .alert(
+            "Не удалось загрузить историю",
+            isPresented: Binding(
+                get: { viewModel?.loadError != nil },
+                set: { isPresented in
+                    if !isPresented { viewModel?.reload() }
+                }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
         }
     }
 

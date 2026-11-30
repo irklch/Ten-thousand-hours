@@ -14,6 +14,7 @@ final class HistoryCalendarViewModel {
     private(set) var activeDays: Set<CalendarDay> = []
     private(set) var today: CalendarDay
     private(set) var currentMonthIndex: Int
+    private(set) var loadError: (any Error)?
 
     @ObservationIgnored let calendar: ActivityCalendar
     @ObservationIgnored private let store: TrackingStore
@@ -49,19 +50,25 @@ final class HistoryCalendarViewModel {
     /// Перечитывает дни активности из хранилища сессий: завершённые сессии и текущую активную.
     /// Множество дней строится один раз, ячейки только проверяют вхождение.
     func reload() {
-        let date = now()
-        today = calendar.day(containing: date)
-        currentMonthIndex = calendar.monthIndex(containing: date)
+        refreshToday()
         do {
             var sessions = try store.completedSessions()
             if let active = try store.activeSession() {
                 sessions.append(active)
             }
             activeDays = calendar.activeDays(for: sessions)
+            loadError = nil
         } catch {
-            // Календарь только отображает активность: при ошибке чтения оставляем прежние отметки,
-            // а сообщение об ошибке показывает режим списка.
+            // Прежние отметки остаются на экране, ошибку показывает тот же алерт, что и в списке.
+            loadError = error
         }
+    }
+
+    /// Обновляет сегодняшний день, например после полуночи при возврате приложения в активное состояние.
+    func refreshToday() {
+        let date = now()
+        today = calendar.day(containing: date)
+        currentMonthIndex = calendar.monthIndex(containing: date)
     }
 
     /// Расширяет диапазон месяцев, когда на экране появляется месяц у его края.

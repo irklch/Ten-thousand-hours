@@ -116,6 +116,20 @@ final class HistoryCalendarTests: XCTestCase {
         XCTAssertEqual(viewModel.today, CalendarDay(year: 2024, month: 3, day: 14))
     }
 
+    @MainActor
+    func testRefreshTodayAfterMidnight() throws {
+        let storage = try TestStorage.inMemory()
+        let clock = TestClock(date(2024, 12, 31, 23, 59))
+        let store = TrackingStore(repository: storage.repository, now: clock.provider())
+        let viewModel = HistoryCalendarViewModel(store: store, calendar: calendar, now: clock.provider())
+
+        clock.advance(by: 120)
+        viewModel.refreshToday()
+
+        XCTAssertEqual(viewModel.today, CalendarDay(year: 2025, month: 1, day: 1))
+        XCTAssertEqual(viewModel.currentMonthIndex, ActivityCalendar.monthIndex(year: 2025, month: 1))
+    }
+
     // MARK: - Прокрутка
 
     @MainActor
