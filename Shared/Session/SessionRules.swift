@@ -25,6 +25,7 @@ nonisolated enum SessionError: LocalizedError, Equatable {
     case sessionIsActive
     case endDateBeforeStartDate
     case durationTooShort(Int)
+    case startDateInFuture
     case goalCompleted
     case goalNotCompleted
 
@@ -42,6 +43,8 @@ nonisolated enum SessionError: LocalizedError, Equatable {
             String(localized: "Время завершения раньше времени начала")
         case .durationTooShort:
             String(localized: "Продолжительность сессии должна быть не меньше минуты")
+        case .startDateInFuture:
+            String(localized: "Нельзя добавить сессию на будущую дату")
         case .goalCompleted:
             String(localized: "Цель 10 000 часов достигнута. Чтобы продолжить, начните заново.")
         case .goalNotCompleted:

@@ -39,10 +39,10 @@ private struct DurationNumberField: View {
                 .focused($isFocused)
                 .accessibilityLabel(Text(title))
                 .accessibilityIdentifier(identifier)
-                .onChange(of: text) { _, newValue in
-                    let sanitized = SessionDurationInput.sanitized(newValue)
-                    if sanitized != newValue {
-                        text = sanitized
+                .onChange(of: text) { oldValue, newValue in
+                    let accepted = SessionDurationInput.acceptedFieldText(newValue, previous: oldValue)
+                    if accepted != newValue {
+                        text = accepted
                     }
                 }
                 .onChange(of: isFocused) { _, _ in

@@ -136,7 +136,13 @@ final class ManualSessionEntryTests: XCTestCase {
         viewModel.date = clock.now.addingTimeInterval(day)
         XCTAssertFalse(viewModel.canSave)
         XCTAssertFalse(viewModel.save())
-        XCTAssertTrue(try storage.repository.completedSessions().isEmpty)
+        // Защита и в бизнес-логике: начало завтрашнего дня отклоняется независимо от формы.
+        let tomorrow = calendar.startOfDay(for: clock.now.addingTimeInterval(day))
+        XCTAssertThrowsError(try store.addCompletedSession(startDate: tomorrow, durationSeconds: 600)) {
+            XCTAssertEqual($0 as? SessionError, .startDateInFuture)
+        }
+        XCTAssertNoThrow(try store.addCompletedSession(startDate: calendar.startOfDay(for: clock.now), durationSeconds: 600))
+        XCTAssertEqual(try storage.repository.completedSessions().count, 1)
     }
 
     // MARK: - Поля ввода
@@ -149,15 +155,17 @@ final class ManualSessionEntryTests: XCTestCase {
         XCTAssertEqual(SessionDurationInput(durationSeconds: 3_900), SessionDurationInput(hours: "1", minutes: "5"))
     }
 
-    func testFieldSanitizingDropsLeadingZerosAndNonDigits() {
-        XCTAssertEqual(SessionDurationInput.sanitized("01"), "1")
-        XCTAssertEqual(SessionDurationInput.sanitized("007"), "7")
-        XCTAssertEqual(SessionDurationInput.sanitized("00"), "0")
-        XCTAssertEqual(SessionDurationInput.sanitized("10"), "10")
-        XCTAssertEqual(SessionDurationInput.sanitized("-5"), "5")
-        XCTAssertEqual(SessionDurationInput.sanitized("1a2,5"), "125")
-        XCTAssertEqual(SessionDurationInput.sanitized("abc"), "")
-        XCTAssertEqual(SessionDurationInput.sanitized("١٢"), "")
+    func testFieldInputDropsLeadingZerosAndRejectsInvalidCharacters() {
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("01", previous: "0"), "1")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("007", previous: "00"), "7")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("00", previous: "0"), "0")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("10", previous: "1"), "10")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("1", previous: ""), "1")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("", previous: "0"), "")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("-5", previous: ""), "")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("-5", previous: "5"), "5")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("1a2", previous: "12"), "12")
+        XCTAssertEqual(SessionDurationInput.acceptedFieldText("١٢", previous: "3"), "3")
 
         XCTAssertTrue(SessionDurationInput.isZero(""))
         XCTAssertTrue(SessionDurationInput.isZero("0"))

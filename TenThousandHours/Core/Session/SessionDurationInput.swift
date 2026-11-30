@@ -69,19 +69,21 @@ nonisolated struct SessionDurationInput: Equatable, Sendable {
         return nil
     }
 
-    /// Оставляет только ASCII-цифры и убирает лишние ведущие нули: `"01"` → `"1"`, `"00"` → `"0"`, `"-5"` → `"5"`.
-    static func sanitized(_ text: String) -> String {
-        let digits = text.filter { $0.isASCII && $0.isNumber }
-        let withoutLeadingZeros = digits.drop { $0 == "0" }
+    /// Новое значение поля после ввода. Только ASCII-цифры принимаются, лишние ведущие нули убираются
+    /// (`"01"` → `"1"`, `"00"` → `"0"`). Любой другой символ (`"-5"`, `"1a2"`) отклоняет изменение целиком:
+    /// возвращается `previous`, значение не превращается в другое число.
+    static func acceptedFieldText(_ text: String, previous: String) -> String {
+        guard text.allSatisfy({ $0.isASCII && $0.isNumber }) else { return previous }
+        let withoutLeadingZeros = text.drop { $0 == "0" }
         if withoutLeadingZeros.isEmpty {
-            return digits.isEmpty ? "" : "0"
+            return text.isEmpty ? "" : "0"
         }
         return String(withoutLeadingZeros)
     }
 
     /// Поле, равное нулю (`""`, `"0"`, `"00"`), очищается при фокусе и после потери фокуса.
     static func isZero(_ text: String) -> Bool {
-        sanitized(text).allSatisfy { $0 == "0" }
+        text.allSatisfy { $0 == "0" }
     }
 
     private static func fieldText(for value: Int) -> String {

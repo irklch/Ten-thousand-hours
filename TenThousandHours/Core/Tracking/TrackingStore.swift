@@ -145,6 +145,10 @@ final class TrackingStore {
     /// прогресс, сетка и история обновляются той же логикой, что и после правки длительности.
     @discardableResult
     func addCompletedSession(startDate: Date, durationSeconds: Int) throws -> SessionSnapshot {
+        // Для ручной записи начало — начало выбранного дня, поэтому для сегодняшней даты оно не позже `now()`.
+        guard startDate <= now() else {
+            throw SessionError.startDateInFuture
+        }
         let created = try FileLockCoordinator.perform(lock) {
             try repository.createCompletedSession(startDate: startDate, durationSeconds: durationSeconds)
         }
