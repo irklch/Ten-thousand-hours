@@ -22,7 +22,7 @@ struct HistoryView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
-            .navigationTitle("История")
+            .modifier(HiddenNavigationTitle(title: "История"))
             .toolbar { toolbarContent }
             .sheet(isPresented: $isAddingSession) {
                 AddSessionView(viewModel: AddSessionViewModel(store: store))
@@ -38,24 +38,34 @@ struct HistoryView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         if #available(iOS 26.0, *) {
-            // У сегментного переключателя своя подложка; общий фон Liquid Glass поверх неё
-            // давал двойной контур, поэтому для переключателя он скрыт.
-            ToolbarItem(placement: .topBarTrailing) {
-                HistoryDisplayModePicker(mode: $displayMode)
-            }
-            .sharedBackgroundVisibility(.hidden)
+            // Без облака под заголовком: это текст, а не кнопка.
+            ToolbarItem(placement: .topBarLeading) { title }
+                .sharedBackgroundVisibility(.hidden)
+            // Кнопки режимов в одной группе — общее облако.
+            ToolbarItemGroup(placement: .topBarTrailing) { modeButtons }
             // Разделитель выносит «плюс» в отдельное облако.
             ToolbarSpacer(.fixed, placement: .topBarTrailing)
-            ToolbarItem(placement: .topBarTrailing) {
-                addButton
-            }
+            ToolbarItem(placement: .topBarTrailing) { addButton }
         } else {
-            ToolbarItem(placement: .topBarTrailing) {
-                HistoryDisplayModePicker(mode: $displayMode)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                addButton
-            }
+            ToolbarItem(placement: .topBarLeading) { title }
+            ToolbarItemGroup(placement: .topBarTrailing) { modeButtons }
+            ToolbarItem(placement: .topBarTrailing) { addButton }
+        }
+    }
+
+    /// Заголовок у левого края отдельным элементом тулбара: системный inline-заголовок iOS 26
+    /// ставится по центру между кнопками.
+    private var title: some View {
+        Text("История")
+            .appTextStyle(.progress)
+            .foregroundStyle(AppColor.primaryText)
+            .fixedSize()
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var modeButtons: some View {
+        ForEach(HistoryDisplayMode.allCases) { mode in
+            HistoryDisplayModeButton(mode: mode, selection: $displayMode)
         }
     }
 
@@ -114,6 +124,23 @@ struct HistoryView: View {
             )
         ) {
             Button("OK", role: .cancel) {}
+        }
+    }
+}
+
+/// Заголовок рисуется в тулбаре у левого края. Системный заголовок экрана задаётся (его
+/// использует VoiceOver и переключатель приложений), но не отображается. До iOS 18 его нельзя
+/// спрятать, поэтому там он не задаётся вовсе, чтобы не дублировать надпись.
+private struct HiddenNavigationTitle: ViewModifier {
+    let title: LocalizedStringKey
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content
+                .navigationTitle(title)
+                .toolbar(removing: .title)
+        } else {
+            content
         }
     }
 }
