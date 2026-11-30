@@ -9,9 +9,13 @@ final class HistoryCalendarViewModel {
     static let pageSize = 12
     /// За сколько месяцев до края диапазона подгружается следующая порция.
     static let preloadThreshold = 3
+    /// Сентябрь 2024 начинается в воскресенье и занимает шесть недель — самый высокий вид месяца.
+    static let sixWeekSampleMonthIndex = ActivityCalendar.monthIndex(year: 2024, month: 9)
 
     private(set) var monthRange: ClosedRange<Int>
     private(set) var activeDays: Set<CalendarDay> = []
+    /// Завершённые сессии в порядке списка истории — источник для шторки выбранного дня.
+    private(set) var completedItems: [HistoryItem] = []
     private(set) var today: CalendarDay
     private(set) var currentMonthIndex: Int
     private(set) var loadError: (any Error)?
@@ -47,12 +51,36 @@ final class HistoryCalendarViewModel {
         activeDays.contains(day)
     }
 
+    /// Месяц в фокусе показывается в полную контрастность, остальные приглушены.
+    /// Пока позиция прокрутки неизвестна, в фокусе текущий календарный месяц.
+    func isFocused(_ month: CalendarMonth, focusedMonth: Int?) -> Bool {
+        month.id == (focusedMonth ?? currentMonthIndex)
+    }
+
+    /// Оранжевое название — только у текущего календарного месяца и только когда он в фокусе.
+    func isTitleHighlighted(_ month: CalendarMonth, focusedMonth: Int?) -> Bool {
+        month.id == currentMonthIndex && isFocused(month, focusedMonth: focusedMonth)
+    }
+
+    /// Завершённые сессии, начатые в выбранный день, в том же порядке, что и в списке истории.
+    func sessions(on day: CalendarDay) -> [HistoryItem] {
+        completedItems.filter { calendar.day(containing: $0.session.startDate) == day }
+    }
+
+    /// Заголовок шторки выбранного дня, например «30 ноября 2026».
+    func sheetTitle(for day: CalendarDay) -> String {
+        // Форматные (родительный падеж) названия месяцев: «ноября», а не «ноябрь».
+        let month = calendar.calendar.monthSymbols[day.month - 1]
+        return "\(day.day) \(month) \(day.year)"
+    }
+
     /// Перечитывает дни активности из хранилища сессий: завершённые сессии и текущую активную.
     /// Множество дней строится один раз, ячейки только проверяют вхождение.
     func reload() {
         refreshToday()
         do {
             var sessions = try store.completedSessions()
+            completedItems = sessions.filter { !$0.isActive }.map(HistoryItem.init)
             if let active = try store.activeSession() {
                 sessions.append(active)
             }

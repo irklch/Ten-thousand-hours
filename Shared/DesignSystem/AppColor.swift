@@ -8,10 +8,10 @@ enum AppColor {
     static let inactiveDot = Color(hex: 0xE8E8ED)
     static let separator = Color(hex: 0xD1D1D6)
     static let onPrimary = Color(hex: 0xFFFFFF)
-    /// Голубой акцент календаря: кружок сегодняшнего дня и название текущего месяца.
-    static let calendarAccent = Color(hex: 0x32ADE6)
-    /// Оранжевая точка под днём, в который была активность.
-    static let calendarActivityDot = Color(hex: 0xFF9500)
+    /// Системный оранжевый акцент календаря: кружок сегодняшнего дня и название текущего месяца.
+    static let calendarAccent = Color.orange
+    /// Системная оранжевая точка под днём, в который была активность.
+    static let calendarActivityDot = Color.orange
 }
 
 private extension Color {

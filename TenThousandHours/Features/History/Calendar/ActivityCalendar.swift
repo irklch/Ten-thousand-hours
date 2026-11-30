@@ -1,10 +1,12 @@
 import Foundation
 
 /// Календарный день в часовом поясе `ActivityCalendar`.
-nonisolated struct CalendarDay: Hashable, Sendable {
+nonisolated struct CalendarDay: Hashable, Identifiable, Sendable {
     let year: Int
     let month: Int
     let day: Int
+
+    var id: Self { self }
 }
 
 /// Сетка одного месяца: недели по 7 ячеек, `nil` — пустая ячейка до первого или после последнего дня.

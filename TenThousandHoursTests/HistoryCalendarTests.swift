@@ -130,6 +130,62 @@ final class HistoryCalendarTests: XCTestCase {
         XCTAssertEqual(viewModel.currentMonthIndex, ActivityCalendar.monthIndex(year: 2025, month: 1))
     }
 
+    // MARK: - Фокус месяца
+
+    @MainActor
+    func testFocusAndTitleHighlightSeparateCurrentAndFocusedMonth() throws {
+        let storage = try TestStorage.inMemory()
+        let clock = TestClock(date(2024, 3, 15))
+        let store = TrackingStore(repository: storage.repository, now: clock.provider())
+        let viewModel = HistoryCalendarViewModel(store: store, calendar: calendar, now: clock.provider())
+        let march = month(2024, 3)
+        let april = month(2024, 4)
+
+        // До первой прокрутки в фокусе текущий календарный месяц, его название выделено.
+        XCTAssertTrue(viewModel.isFocused(march, focusedMonth: nil))
+        XCTAssertTrue(viewModel.isTitleHighlighted(march, focusedMonth: nil))
+        XCTAssertFalse(viewModel.isFocused(april, focusedMonth: nil))
+
+        // В фокусе другой месяц: он полноконтрастный, но не оранжевый, а текущий приглушён.
+        XCTAssertTrue(viewModel.isFocused(april, focusedMonth: april.id))
+        XCTAssertFalse(viewModel.isTitleHighlighted(april, focusedMonth: april.id))
+        XCTAssertFalse(viewModel.isFocused(march, focusedMonth: april.id))
+        XCTAssertFalse(viewModel.isTitleHighlighted(march, focusedMonth: april.id))
+    }
+
+    // MARK: - Сессии за день
+
+    @MainActor
+    func testSessionsOnDayIncludeTimerAndManualEntriesInListOrder() throws {
+        let storage = try TestStorage.inMemory()
+        let clock = TestClock(date(2024, 3, 12, 9))
+        let store = TrackingStore(repository: storage.repository, now: clock.provider())
+        store.restore()
+        let viewModel = HistoryCalendarViewModel(store: store, calendar: calendar, now: clock.provider())
+
+        // Сессия таймера 12 марта в 9:00.
+        store.start()
+        clock.advance(by: 600)
+        store.stop()
+        // Ручная запись тем же днём в 7:00 и запись в соседний день.
+        _ = try store.addCompletedSession(startDate: date(2024, 3, 12, 7), durationSeconds: 1_200)
+        _ = try store.addCompletedSession(startDate: date(2024, 3, 11, 23, 50), durationSeconds: 1_800)
+        // Незавершённая сессия того же дня в шторку не попадает.
+        clock.advance(by: 600)
+        store.start()
+
+        viewModel.reload()
+        let day = CalendarDay(year: 2024, month: 3, day: 12)
+        let items = viewModel.sessions(on: day)
+        let listOrder = try store.completedSessions().filter { !$0.isActive }.map(\.id)
+
+        XCTAssertEqual(items.map(\.durationSeconds).sorted(), [600, 1_200])
+        XCTAssertEqual(items.map(\.id), listOrder.filter { id in items.contains { $0.id == id } })
+        XCTAssertTrue(viewModel.sessions(on: CalendarDay(year: 2024, month: 3, day: 13)).isEmpty)
+        XCTAssertEqual(viewModel.sessions(on: CalendarDay(year: 2024, month: 3, day: 11)).count, 1)
+        XCTAssertEqual(viewModel.sheetTitle(for: day), "12 марта 2024")
+    }
+
     // MARK: - Прокрутка
 
     @MainActor
