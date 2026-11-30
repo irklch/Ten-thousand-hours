@@ -3,19 +3,30 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(TrackingStore.self) private var store
     @State private var viewModel: HistoryViewModel?
+    @AppStorage(HistoryDisplayMode.storageKey) private var displayMode = HistoryDisplayMode.defaultMode
 
     var body: some View {
         NavigationStack {
             Group {
-                if let viewModel {
-                    content(viewModel)
-                } else {
-                    AppColor.background
+                switch displayMode {
+                case .list:
+                    if let viewModel {
+                        content(viewModel)
+                    } else {
+                        AppColor.background
+                    }
+                case .calendar:
+                    HistoryCalendarView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
             .navigationTitle("История")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    HistoryDisplayModePicker(mode: $displayMode)
+                }
+            }
         }
         .task(id: store.sessionsRevision) {
             let model = viewModel ?? HistoryViewModel(store: store)
