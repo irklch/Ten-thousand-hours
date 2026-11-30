@@ -137,9 +137,25 @@ final class TrackingStore {
         let updated = try FileLockCoordinator.perform(lock) {
             try repository.updateDuration(ofSessionWithID: id, to: durationSeconds)
         }
-        // Длительность уже сохранена. Если прогресс после этого не прочитался, это не ошибка сохранения:
-        // показываем отдельное сообщение, а прогресс перечитывается при закрытии сообщения и при каждом
-        // возврате в приложение (`restore`) — без повторного изменения сессии.
+        completedSessionsDidChange()
+        return updated
+    }
+
+    /// Ручное добавление завершённой сессии из истории. Активную сессию и таймер не затрагивает;
+    /// прогресс, сетка и история обновляются той же логикой, что и после правки длительности.
+    @discardableResult
+    func addCompletedSession(startDate: Date, durationSeconds: Int) throws -> SessionSnapshot {
+        let created = try FileLockCoordinator.perform(lock) {
+            try repository.createCompletedSession(startDate: startDate, durationSeconds: durationSeconds)
+        }
+        completedSessionsDidChange()
+        return created
+    }
+
+    /// Изменение уже сохранено. Если прогресс после этого не прочитался, это не ошибка сохранения:
+    /// показываем отдельное сообщение, а прогресс перечитывается при закрытии сообщения и при каждом
+    /// возврате в приложение (`restore`) — без повторного изменения сессии.
+    private func completedSessionsDidChange() {
         onSessionsChanged()
         do {
             try reloadStatus()
@@ -149,7 +165,6 @@ final class TrackingStore {
         }
         sessionsRevision += 1
         refresh()
-        return updated
     }
 
     func refresh() {

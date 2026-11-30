@@ -51,6 +51,7 @@ final class FailingSessionRepository: SessionRepository {
         case delete
         case total
         case update
+        case createCompleted
         case deleteAll
     }
 
@@ -92,6 +93,11 @@ final class FailingSessionRepository: SessionRepository {
     func updateDuration(ofSessionWithID id: UUID, to durationSeconds: Int) throws -> SessionSnapshot {
         try failIfNeeded(.update)
         return try wrapped.updateDuration(ofSessionWithID: id, to: durationSeconds)
+    }
+
+    func createCompletedSession(startDate: Date, durationSeconds: Int) throws -> SessionSnapshot {
+        try failIfNeeded(.createCompleted)
+        return try wrapped.createCompletedSession(startDate: startDate, durationSeconds: durationSeconds)
     }
 
     func deleteAllSessions() throws {

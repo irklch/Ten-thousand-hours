@@ -90,6 +90,18 @@ nonisolated final class SwiftDataSessionRepository: SessionRepository {
         return session.snapshot
     }
 
+    func createCompletedSession(startDate: Date, durationSeconds: Int) throws -> SessionSnapshot {
+        try SessionRules.validateCompletedDuration(durationSeconds)
+        let context = makeContext()
+        let session = Session(startDate: startDate)
+        // Завершённой сессию делает непустой `endDate`, как и после Stop.
+        session.endDate = startDate.addingTimeInterval(TimeInterval(durationSeconds))
+        session.durationSeconds = durationSeconds
+        context.insert(session)
+        try save(context)
+        return session.snapshot
+    }
+
     func deleteAllSessions() throws {
         let context = makeContext()
         for session in try context.fetch(FetchDescriptor<Session>()) {

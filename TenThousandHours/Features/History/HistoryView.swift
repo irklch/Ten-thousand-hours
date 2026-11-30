@@ -3,6 +3,7 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(TrackingStore.self) private var store
     @State private var viewModel: HistoryViewModel?
+    @State private var isAddingSession = false
 
     var body: some View {
         NavigationStack {
@@ -16,6 +17,20 @@ struct HistoryView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
             .navigationTitle("История")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isAddingSession = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel(Text("Добавить сессию"))
+                    .accessibilityIdentifier("history.add")
+                }
+            }
+            .sheet(isPresented: $isAddingSession) {
+                AddSessionView(viewModel: AddSessionViewModel(store: store))
+            }
         }
         .task(id: store.sessionsRevision) {
             let model = viewModel ?? HistoryViewModel(store: store)
