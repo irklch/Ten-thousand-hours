@@ -132,6 +132,10 @@ final class TrackingStore {
         try repository.completedSessions()
     }
 
+    func activeSession() throws -> SessionSnapshot? {
+        try repository.activeSession()
+    }
+
     @discardableResult
     func updateDuration(ofSessionWithID id: UUID, to durationSeconds: Int) throws -> SessionSnapshot {
         let updated = try FileLockCoordinator.perform(lock) {

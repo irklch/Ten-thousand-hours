@@ -70,6 +70,13 @@ TenThousandHoursUITests/    UI-тесты; WidgetUITests — проверка в
 - История перезагружается по `TrackingStore.sessionsRevision`, который меняется только при изменении данных (restore, Stop, редактирование), а не каждую секунду.
 - Редактирование: нативный sheet с `Form` и двумя полями. `SessionDurationInput` валидирует ввод (целые неотрицательные часы, минуты 0–59, ≥ 1 минуты, защита от переполнения Int). Сохранение — `TrackingStore.updateDuration` → `SessionRepository.updateDuration` (меняется только `durationSeconds`; остаточные секунды обнуляются только при явном сохранении) → `reloadProgress()` пересчитывает общий прогресс, поэтому главная, сетка и полноэкранный экран обновляются сразу, а активная сессия продолжает идти.
 
+### Календарь активности
+
+- Переключатель «Список / Календарь» (`HistoryDisplayModePicker`, segmented в правой части навбара). Режим хранится в `@AppStorage("history.displayMode")` (стандартные `UserDefaults` приложения, не App Group), по умолчанию — список.
+- `ActivityCalendar` — чистые расчёты через `Calendar`/`DateComponents`: григорианский календарь, локаль `ru_RU`, `firstWeekday = 2`, часовой пояс устройства. Месяц идентифицируется индексом `год * 12 + месяц - 1`, сетка (`CalendarMonth.weeks`) строится на лету только для видимых месяцев.
+- `HistoryCalendarViewModel` держит диапазон индексов (±12 месяцев от текущего) и расширяет его порциями по 12, когда в `LazyVStack` появляется месяц в 3 месяцах от края. Позиция прокрутки — `scrollPosition(id:)`, поэтому при добавлении месяцев сверху экран не прыгает.
+- Дни активности — `Set<CalendarDay>` по дате начала завершённых сессий и текущей активной (`TrackingStore.activeSession()`); строится один раз на перезагрузку, ячейка только проверяет вхождение. Перезагрузка — по `sessionsRevision` и `isRunning` (Start не меняет `sessionsRevision`). Отдельного хранилища нет, нажатия на дни не обрабатываются.
+
 ## Виджеты, App Intents и App Group (этап 6)
 
 - **Одно хранилище.** В production есть ровно одна база SwiftData: `<App Group group.com.irklch.TenThousandHours>/Library/Application Support/TenThousandHours.store`. Её URL и схему задаёт только `ModelContainerFactory`; приложение (`TrackingStore.open`) и виджет/intents (`SharedTracking`) открывают один и тот же файл — каждый процесс своим `ModelContainer`. Других баз, резервных копий и переключения между хранилищами нет. In-memory и временные файлы используются только в тестах, Preview и UI-тестах.
