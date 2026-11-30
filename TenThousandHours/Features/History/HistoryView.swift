@@ -4,6 +4,7 @@ struct HistoryView: View {
     @Environment(TrackingStore.self) private var store
     @State private var viewModel: HistoryViewModel?
     @AppStorage(HistoryDisplayMode.storageKey) private var displayMode = HistoryDisplayMode.defaultMode
+    @State private var isAddingSession = false
 
     var body: some View {
         NavigationStack {
@@ -26,6 +27,19 @@ struct HistoryView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     HistoryDisplayModePicker(mode: $displayMode)
                 }
+                // Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isAddingSession = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel(Text("Добавить сессию"))
+                    .accessibilityIdentifier("history.add")
+                }
+            }
+            .sheet(isPresented: $isAddingSession) {
+                AddSessionView(viewModel: AddSessionViewModel(store: store))
             }
         }
         .task(id: store.sessionsRevision) {

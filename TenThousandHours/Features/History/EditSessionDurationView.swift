@@ -14,16 +14,12 @@ struct EditSessionDurationView: View {
                     .accessibilityIdentifier("edit.current")
                 }
 
-                Section {
-                    durationField("Часы", text: $viewModel.input.hours, identifier: "edit.hours")
-                    durationField("Минуты", text: $viewModel.input.minutes, identifier: "edit.minutes")
-                } header: {
+                SessionDurationFields(
+                    input: $viewModel.input,
+                    validationMessage: viewModel.validationMessage,
+                    identifierPrefix: "edit"
+                ) {
                     Text("Новая продолжительность")
-                } footer: {
-                    if let message = viewModel.validationMessage {
-                        Text(verbatim: message)
-                            .accessibilityIdentifier("edit.validation")
-                    }
                 }
             }
             .navigationTitle("Длительность")
@@ -57,16 +53,5 @@ struct EditSessionDurationView: View {
         }
         .presentationDetents([.medium, .large])
         .interactiveDismissDisabled(viewModel.isSaving)
-    }
-
-    private func durationField(_ title: LocalizedStringKey, text: Binding<String>, identifier: String) -> some View {
-        LabeledContent(title) {
-            TextField(title, text: text)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.trailing)
-                .monospacedDigit()
-                .accessibilityLabel(Text(title))
-                .accessibilityIdentifier(identifier)
-        }
     }
 }

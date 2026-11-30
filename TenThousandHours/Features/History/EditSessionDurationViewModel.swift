@@ -34,11 +34,7 @@ final class EditSessionDurationViewModel {
     }
 
     var saveErrorMessage: String? {
-        guard let saveError else { return nil }
-        if let sessionError = saveError as? SessionError {
-            return sessionError.errorDescription
-        }
-        return String(localized: "Не удалось сохранить данные. Попробуйте ещё раз.")
+        saveError.map(SessionSaveErrorMessage.text(for:))
     }
 
     func save() -> Bool {

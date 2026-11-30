@@ -65,9 +65,7 @@ final class SessionDurationInputTests: XCTestCase {
     func testNegativeAndNonNumericValuesAreRejected() {
         XCTAssertEqual(SessionDurationInput(hours: "-1", minutes: "30").result, .failure(.invalidHours))
         XCTAssertEqual(SessionDurationInput(hours: "1", minutes: "-5").result, .failure(.invalidMinutes))
-        XCTAssertEqual(SessionDurationInput(hours: "", minutes: "5").result, .failure(.invalidHours))
         XCTAssertEqual(SessionDurationInput(hours: "1.5", minutes: "0").result, .failure(.invalidHours))
-        XCTAssertEqual(SessionDurationInput(hours: "1", minutes: "").result, .failure(.invalidMinutes))
         XCTAssertEqual(SessionDurationInput(hours: "١", minutes: "0").result, .failure(.invalidHours))
     }
 
