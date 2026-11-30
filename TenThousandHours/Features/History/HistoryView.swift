@@ -22,22 +22,10 @@ struct HistoryView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppColor.background)
-            .navigationTitle("История")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    HistoryDisplayModePicker(mode: $displayMode)
-                }
-                // Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isAddingSession = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel(Text("Добавить сессию"))
-                    .accessibilityIdentifier("history.add")
-                }
-            }
+            .modifier(HiddenNavigationTitle(title: "История"))
+            // Без этого корневой экран получает большой заголовок, который дублирует надпись в тулбаре.
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbarContent }
             .sheet(isPresented: $isAddingSession) {
                 AddSessionView(viewModel: AddSessionViewModel(store: store))
             }
@@ -47,6 +35,51 @@ struct HistoryView: View {
             model.reload()
             viewModel = model
         }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            // Без облака под заголовком: это текст, а не кнопка.
+            ToolbarItem(placement: .topBarLeading) { title }
+                .sharedBackgroundVisibility(.hidden)
+            // Кнопки режимов в одной группе — общее облако.
+            ToolbarItemGroup(placement: .topBarTrailing) { modeButtons }
+            // Разделитель выносит «плюс» в отдельное облако.
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+            ToolbarItem(placement: .topBarTrailing) { addButton }
+        } else {
+            ToolbarItem(placement: .topBarLeading) { title }
+            ToolbarItemGroup(placement: .topBarTrailing) { modeButtons }
+            ToolbarItem(placement: .topBarTrailing) { addButton }
+        }
+    }
+
+    /// Заголовок у левого края отдельным элементом тулбара: системный inline-заголовок iOS 26
+    /// ставится по центру между кнопками.
+    private var title: some View {
+        Text("История")
+            .appTextStyle(.progress)
+            .foregroundStyle(AppColor.primaryText)
+            .fixedSize()
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var modeButtons: some View {
+        ForEach(HistoryDisplayMode.allCases) { mode in
+            HistoryDisplayModeButton(mode: mode, selection: $displayMode)
+        }
+    }
+
+    /// Кнопка добавления доступна в обоих режимах: и в списке, и в календаре.
+    private var addButton: some View {
+        Button {
+            isAddingSession = true
+        } label: {
+            Image(systemName: "plus")
+        }
+        .accessibilityLabel(Text("Добавить сессию"))
+        .accessibilityIdentifier("history.add")
     }
 
     @ViewBuilder
@@ -93,6 +126,23 @@ struct HistoryView: View {
             )
         ) {
             Button("OK", role: .cancel) {}
+        }
+    }
+}
+
+/// Заголовок рисуется в тулбаре у левого края. Системный заголовок экрана задаётся (его
+/// использует VoiceOver и переключатель приложений), но не отображается. До iOS 18 его нельзя
+/// спрятать, поэтому там он не задаётся вовсе, чтобы не дублировать надпись.
+private struct HiddenNavigationTitle: ViewModifier {
+    let title: LocalizedStringKey
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content
+                .navigationTitle(title)
+                .toolbar(removing: .title)
+        } else {
+            content
         }
     }
 }

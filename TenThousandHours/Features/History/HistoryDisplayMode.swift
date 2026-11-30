@@ -25,22 +25,25 @@ enum HistoryDisplayMode: String, CaseIterable, Identifiable {
     }
 }
 
-/// Компактный переключатель режимов в правой части навигационной панели.
-struct HistoryDisplayModePicker: View {
-    @Binding var mode: HistoryDisplayMode
+/// Кнопка одного режима в навигационной панели. Кнопки обоих режимов стоят в одной группе
+/// тулбара, поэтому делят общее облако и совпадают по размеру с соседней кнопкой «плюс».
+struct HistoryDisplayModeButton: View {
+    let mode: HistoryDisplayMode
+    @Binding var selection: HistoryDisplayMode
+
+    private var isSelected: Bool { mode == selection }
 
     var body: some View {
-        Picker(selection: $mode) {
-            ForEach(HistoryDisplayMode.allCases) { mode in
-                Label(mode.title, systemImage: mode.systemImage)
-                    .labelStyle(.iconOnly)
-                    .tag(mode)
-            }
+        Button {
+            selection = mode
         } label: {
-            Text("Режим отображения")
+            Label(mode.title, systemImage: mode.systemImage)
+                .labelStyle(.iconOnly)
         }
-        .pickerStyle(.segmented)
-        .fixedSize()
-        .accessibilityIdentifier("history.displayMode")
+        // Выбранный режим — основным цветом, второй — приглушённым. В тулбаре iOS 26
+        // цвет иконки задаётся только через tint кнопки.
+        .tint(isSelected ? AppColor.primaryText : AppColor.secondaryText)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier("history.displayMode.\(mode.rawValue)")
     }
 }

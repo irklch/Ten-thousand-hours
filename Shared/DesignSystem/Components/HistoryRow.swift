@@ -4,6 +4,8 @@ struct HistoryRow: View {
     let duration: String
     let date: String
     var accessibilityLabel: String?
+    /// Шеврон показывается, только когда строка открывает редактирование.
+    var showsDisclosure = true
 
     var body: some View {
         HStack(spacing: AppSpacing.medium) {
@@ -17,10 +19,12 @@ struct HistoryRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            Image(systemName: "chevron.right")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(AppColor.secondaryText)
-                .accessibilityHidden(true)
+            if showsDisclosure {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(AppColor.secondaryText)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, AppSpacing.medium)
         .padding(.trailing, AppSpacing.large)
