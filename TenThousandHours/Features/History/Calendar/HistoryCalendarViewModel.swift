@@ -24,7 +24,7 @@ final class HistoryCalendarViewModel {
     @ObservationIgnored private let store: TrackingStore
     @ObservationIgnored private let now: () -> Date
 
-    init(store: TrackingStore, calendar: ActivityCalendar = .russian(), now: @escaping () -> Date = Date.init) {
+    init(store: TrackingStore, calendar: ActivityCalendar = .current(), now: @escaping () -> Date = Date.init) {
         self.store = store
         self.calendar = calendar
         self.now = now
@@ -67,11 +67,14 @@ final class HistoryCalendarViewModel {
         completedItems.filter { calendar.day(containing: $0.session.startDate) == day }
     }
 
-    /// Заголовок шторки выбранного дня, например «30 ноября 2026».
+    /// Заголовок шторки выбранного дня, например «30 ноября 2026» или «November 30, 2026».
     func sheetTitle(for day: CalendarDay) -> String {
-        // Форматные (родительный падеж) названия месяцев: «ноября», а не «ноябрь».
-        let month = calendar.calendar.monthSymbols[day.month - 1]
-        return "\(day.day) \(month) \(day.year)"
+        guard let date = calendar.date(of: day) else { return "" }
+        return SessionDateFormatter.dayMonthYear(
+            date,
+            timeZone: calendar.calendar.timeZone,
+            locale: calendar.calendar.locale ?? .app
+        )
     }
 
     /// Перечитывает дни активности из хранилища сессий: завершённые сессии и текущую активную.

@@ -82,15 +82,20 @@ final class TrackingWidgetDisplayTests: XCTestCase {
         XCTAssertEqual(display.content, .unavailable)
     }
 
-    func testRussianPluralForHours() {
-        XCTAssertEqual(RussianPlural.category(1), .one)
-        XCTAssertEqual(RussianPlural.category(21), .one)
-        XCTAssertEqual(RussianPlural.category(3), .few)
-        XCTAssertEqual(RussianPlural.category(1_244), .few)
-        XCTAssertEqual(RussianPlural.category(11), .many)
-        XCTAssertEqual(RussianPlural.category(112), .many)
-        XCTAssertEqual(RussianPlural.category(1_245), .many)
-        XCTAssertEqual(RussianPlural.category(0), .many)
+    /// Формы множественного числа берутся из String Catalog (тесты идут на русском языке, см. схему).
+    func testSpokenHoursUsesRussianPluralForms() {
+        let expected = [
+            1: "Накоплен 1 час из 10\u{00A0}000",
+            21: "Накоплен 21 час из 10\u{00A0}000",
+            3: "Накоплено 3 часа из 10\u{00A0}000",
+            1_244: "Накоплено 1\u{00A0}244 часа из 10\u{00A0}000",
+            11: "Накоплено 11 часов из 10\u{00A0}000",
+            112: "Накоплено 112 часов из 10\u{00A0}000",
+        ]
+        for (hours, text) in expected {
+            let progress = ProgressCalculator.progress(completedSessionsSeconds: hours * 3_600, activeSessionSeconds: 0)
+            XCTAssertEqual(ProgressFormatter.spokenHours(progress), text)
+        }
     }
 }
 
