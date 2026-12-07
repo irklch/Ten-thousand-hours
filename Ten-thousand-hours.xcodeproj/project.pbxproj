@@ -277,9 +277,10 @@
 				};
 			};
 			buildConfigurationList = E857CE27DEBF5AD1633F8920 /* Build configuration list for PBXProject "Ten-thousand-hours" */;
-			developmentRegion = ru;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				en,
 				ru,
 				Base,
 			);

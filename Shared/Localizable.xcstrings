@@ -1,221 +1,757 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
+    "%@ / %@ ч" : {
+      "comment" : "Накопленные и целевые часы на главном экране и в виджете",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@ h"
+          }
+        }
+      }
+    },
     "10 000 Hours" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10,000 Hours"
+          }
+        }
+      }
     },
     "10 000 часов!" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10,000 Hours!"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "Была активность" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity logged"
+          }
+        }
+      }
     },
     "Время завершения раньше времени начала" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End time is earlier than start time"
+          }
+        }
+      }
     },
     "Время сессии" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session time"
+          }
+        }
+      }
     },
     "Выполнено %@ процента" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ percent complete"
+          }
+        }
+      }
     },
     "Главная" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        }
+      }
     },
-    "Даже 1 минута ближе к 10 000, чем 0 минут" : {
-
+    "Даже 1 минута ближе к 10 000 часам, чем 0" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even 1 minute is closer to 10,000 hours than 0"
+          }
+        }
+      }
     },
     "Данные недоступны" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Unavailable"
+          }
+        }
+      }
     },
     "Данные недоступны. Откройте приложение." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data unavailable. Open the app."
+          }
+        }
+      }
     },
     "Дата" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        }
+      }
     },
     "Длительность" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration"
+          }
+        }
+      }
     },
     "Длительность текущей сессии" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current session duration"
+          }
+        }
+      }
     },
     "Добавить сессию" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Session"
+          }
+        }
+      }
     },
     "За этот день сессий нет" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sessions on this day"
+          }
+        }
+      }
     },
     "Завершённые сессии появятся здесь" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed sessions will appear here"
+          }
+        }
+      }
     },
     "Закрыть" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
     },
     "Записей нет" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Sessions"
+          }
+        }
+      }
     },
     "Запуск и остановка таймера, прогресс к 10 000 часов." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start and stop the timer and track your progress toward 10,000 hours."
+          }
+        }
+      }
     },
     "Запускает таймер 10 000 Hours" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts the 10,000 Hours timer"
+          }
+        }
+      }
     },
     "Идёт отслеживание" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracking"
+          }
+        }
+      }
     },
     "Изменения сохранены, но прогресс не обновился. Он обновится при следующем открытии приложения." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your changes were saved, but progress didn’t update. It will update the next time you open the app."
+          }
+        }
+      }
     },
     "Изменить продолжительность" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edits the session duration"
+          }
+        }
+      }
     },
     "История" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        }
+      }
     },
     "Календарь" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar"
+          }
+        }
+      }
     },
     "Минуты" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutes"
+          }
+        }
+      }
     },
     "Минуты — целое число от 0 до 59" : {
-
-    },
-    "Накоплен %@ час из %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutes must be a whole number from 0 to 59"
+          }
+        }
+      }
     },
     "Накопленные 10 000 часов и история сессий будут удалены. Это действие нельзя отменить." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your 10,000 hours and session history will be deleted. This can’t be undone."
+          }
+        }
+      }
     },
-    "Накоплено %@ часа из %@" : {
-
-    },
-    "Накоплено %@ часов из %@" : {
-
+    "Накоплено %lld часов из %lld" : {
+      "comment" : "VoiceOver: накопленные часы, формы множественного числа",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld hours completed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$#@hours@ из %2$lld"
+          },
+          "substitutions" : {
+            "hours" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Накоплен %arg час"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Накоплено %arg часа"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Накоплено %arg часов"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Накоплено %arg часа"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "Начать" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
     },
     "Начать заново" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        }
+      }
     },
     "Начать заново можно только после 10 000 часов" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can start over only after reaching 10,000 hours"
+          }
+        }
+      }
     },
     "Начать заново?" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over?"
+          }
+        }
+      }
     },
     "Начать отслеживание времени" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Tracking"
+          }
+        }
+      }
     },
     "Не удалось загрузить историю" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t Load History"
+          }
+        }
+      }
     },
     "Не удалось открыть хранилище данных. Сохранённые сессии не удалены." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open the data store. Your saved sessions haven’t been deleted."
+          }
+        }
+      }
     },
     "Не удалось получить доступ к общему хранилищу" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t access shared storage"
+          }
+        }
+      }
     },
     "Не удалось сохранить данные. Попробуйте ещё раз." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save data. Try again."
+          }
+        }
+      }
     },
     "Нельзя добавить сессию на будущую дату" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t add a session for a future date"
+          }
+        }
+      }
     },
     "Нельзя изменить активную сессию" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t edit an active session"
+          }
+        }
+      }
     },
     "Нет активной сессии" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No active session"
+          }
+        }
+      }
     },
     "Новая продолжительность" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Duration"
+          }
+        }
+      }
     },
     "Новая сессия" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Session"
+          }
+        }
+      }
     },
     "Общее хранилище недоступно" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared storage is unavailable"
+          }
+        }
+      }
     },
     "Останавливает таймер 10 000 Hours" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops the 10,000 Hours timer"
+          }
+        }
+      }
     },
     "Остановить" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
     },
     "Остановить отслеживание времени" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Tracking"
+          }
+        }
+      }
     },
     "Открывает полноэкранный прогресс" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows progress in full screen"
+          }
+        }
+      }
     },
     "Отмена" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
     },
     "Ошибка" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
+          }
+        }
+      }
     },
     "Повторить" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
     },
     "Показать сессии за день" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows sessions for this day"
+          }
+        }
+      }
     },
-    "Прогресс: %@. Завершено часов: %@ из %@" : {
-
+    "Прогресс: %@. Завершено часов: %lld из %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress: %1$@. Hours completed: %2$lld of %3$lld"
+          }
+        }
+      }
     },
     "Продолжительность" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration"
+          }
+        }
+      }
     },
     "Продолжительность должна быть не меньше 1 минуты" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration must be at least 1 minute"
+          }
+        }
+      }
     },
     "Продолжительность сессии должна быть не меньше минуты" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A session must be at least 1 minute long"
+          }
+        }
+      }
     },
     "Сейчас" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current"
+          }
+        }
+      }
     },
     "Сессий пока нет" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Sessions Yet"
+          }
+        }
+      }
     },
     "Сессия не найдена" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session not found"
+          }
+        }
+      }
     },
     "Сессия уже запущена" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A session is already running"
+          }
+        }
+      }
     },
     "Слишком большое значение" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value is too large"
+          }
+        }
+      }
     },
     "Сохранить" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
     },
     "Список" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List"
+          }
+        }
+      }
     },
     "Твоя цель достигнута" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve reached your goal"
+          }
+        }
+      }
     },
     "Хранилище занято. Попробуйте ещё раз." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage is busy. Try again."
+          }
+        }
+      }
     },
     "Цель 10 000 часов достигнута" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10,000-hour goal reached"
+          }
+        }
+      }
     },
     "Цель 10 000 часов достигнута. Чтобы продолжить, начните заново." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10,000-hour goal reached. Start over to continue."
+          }
+        }
+      }
     },
     "Часы" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hours"
+          }
+        }
+      }
     },
     "Часы — целое неотрицательное число" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hours must be a whole number, 0 or more"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -15,7 +15,7 @@ struct TrackingLiveActivity: Widget {
             let startDate = context.attributes.startDate
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label { Text(verbatim: "10 000 Hours") } icon: { TrackingSymbol() }
+                    Label { Text("10 000 Hours") } icon: { TrackingSymbol() }
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
                         .padding(.leading, 4)
@@ -49,7 +49,7 @@ private struct LockScreenView: View {
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "10 000 Hours")
+                Text("10 000 Hours")
                     .font(.subheadline.weight(.semibold))
                 Text("Идёт отслеживание")
                     .font(.footnote)

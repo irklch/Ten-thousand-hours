@@ -44,21 +44,27 @@ nonisolated enum ProgressCalculator {
 }
 
 nonisolated enum ProgressFormatter {
-    static func percent(_ progress: ProgressSnapshot, locale: Locale = Locale(identifier: "ru_RU")) -> String {
+    /// Процент с двумя знаками после запятой: «12,45%» / «12.45%». Разделители — по локали,
+    /// знак процента без пробела, как в макете.
+    static func percent(_ progress: ProgressSnapshot, locale: Locale = .current) -> String {
         let cappedSeconds = min(progress.totalSeconds, ProgressGoal.targetSeconds)
         let hundredthsOfPercent = cappedSeconds * 10_000 / ProgressGoal.targetSeconds
         let value = Double(hundredthsOfPercent) / 100
         return value.formatted(.number.precision(.fractionLength(2)).locale(locale)) + "%"
     }
 
+    /// «1 245 / 10 000 ч». Числа группируются по текущей локали.
     static func hours(_ progress: ProgressSnapshot) -> String {
-        "\(grouped(progress.completedHours)) / \(grouped(ProgressGoal.targetHours)) ч"
+        let hours = progress.completedHours.formatted(.number)
+        let goal = ProgressGoal.targetHours.formatted(.number)
+        return String(localized: "\(hours) / \(goal) ч", comment: "Накопленные и целевые часы на главном экране и в виджете")
     }
 
     static func accessibilitySummary(_ progress: ProgressSnapshot) -> String {
-        let hours = grouped(progress.completedHours)
-        let goal = grouped(ProgressGoal.targetHours)
-        return String(localized: "Прогресс: \(percent(progress)). Завершено часов: \(hours) из \(goal)")
+        let percentText = percent(progress)
+        let hours = progress.completedHours
+        let goal = ProgressGoal.targetHours
+        return String(localized: "Прогресс: \(percentText). Завершено часов: \(hours) из \(goal)")
     }
 
     /// «Выполнено 12,45 процента». Число с дробной частью требует родительного падежа единственного числа.
@@ -67,47 +73,10 @@ nonisolated enum ProgressFormatter {
         return String(localized: "Выполнено \(value) процента")
     }
 
-    /// «Накоплено 1 245 часов из 10 000».
+    /// «Накоплено 1 245 часов из 10 000». Формы множественного числа задаются в String Catalog.
     static func spokenHours(_ progress: ProgressSnapshot) -> String {
         let hours = progress.completedHours
-        let goal = grouped(ProgressGoal.targetHours)
-        let count = grouped(hours)
-        return switch RussianPlural.category(hours) {
-        case .one: String(localized: "Накоплен \(count) час из \(goal)")
-        case .few: String(localized: "Накоплено \(count) часа из \(goal)")
-        case .many: String(localized: "Накоплено \(count) часов из \(goal)")
-        }
-    }
-
-    private static func grouped(_ value: Int) -> String {
-        let digits = Array(String(max(0, value)))
-        var groups: [String] = []
-        var end = digits.count
-        while end > 0 {
-            let start = max(0, end - 3)
-            groups.insert(String(digits[start..<end]), at: 0)
-            end = start
-        }
-        return groups.joined(separator: "\u{00A0}")
-    }
-}
-
-nonisolated enum RussianPlural {
-    enum Category: Equatable {
-        case one
-        case few
-        case many
-    }
-
-    static func category(_ value: Int) -> Category {
-        let number = abs(value)
-        let lastTwo = number % 100
-        let last = number % 10
-        if (11...14).contains(lastTwo) { return .many }
-        switch last {
-        case 1: return .one
-        case 2...4: return .few
-        default: return .many
-        }
+        let goal = ProgressGoal.targetHours
+        return String(localized: "Накоплено \(hours) часов из \(goal)", comment: "VoiceOver: накопленные часы, формы множественного числа")
     }
 }

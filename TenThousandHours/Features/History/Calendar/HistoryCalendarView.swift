@@ -363,7 +363,7 @@ private struct CalendarDayCell: View {
         .padding(.top, AppSpacing.small / 2)
         .padding(.bottom, AppSpacing.small)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(accessibilityDate?.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "ru_RU"))) ?? ""))
+        .accessibilityLabel(Text(verbatim: accessibilityDate?.formatted(.dateTime.day().month(.wide)) ?? ""))
         .accessibilityValue(hasActivity ? Text("Была активность") : Text(verbatim: ""))
     }
 

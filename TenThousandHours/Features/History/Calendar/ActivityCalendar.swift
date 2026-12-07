@@ -33,10 +33,22 @@ nonisolated struct CalendarMonth: Identifiable, Equatable, Sendable {
 }
 
 /// Расчёты дат для календаря активности. Все вычисления — через `Calendar` и `DateComponents`
-/// в локальном часовом поясе; неделя начинается с понедельника (русская локализация).
+/// в локальном часовом поясе. Названия месяцев и дней недели, а также первый день недели
+/// берутся из региональных настроек пользователя.
 nonisolated struct ActivityCalendar: Sendable {
     let calendar: Calendar
 
+    /// Григорианский календарь с языком, регионом и первым днём недели из настроек устройства.
+    static func current(timeZone: TimeZone = .current) -> ActivityCalendar {
+        let system = Calendar.current
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale.current
+        calendar.timeZone = timeZone
+        calendar.firstWeekday = system.firstWeekday
+        return ActivityCalendar(calendar: calendar)
+    }
+
+    /// Фиксированный русский календарь с неделей от понедельника — для детерминированных тестов.
     static func russian(timeZone: TimeZone = .current) -> ActivityCalendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = Locale(identifier: "ru_RU")
