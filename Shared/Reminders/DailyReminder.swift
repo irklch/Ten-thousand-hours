@@ -103,7 +103,7 @@ enum DailyReminderScheduler {
     /// Текст по макету Figma «Notification»; заголовок — название приложения, его показывает система.
     private static func content() -> UNNotificationContent {
         let content = UNMutableNotificationContent()
-        content.body = String(localized: "Даже 1 минута ближе к 10 000, чем 0 минут")
+        content.body = String(localized: "Даже 1 минута ближе к 10 000 часам, чем 0")
         content.sound = .default
         return content
     }
