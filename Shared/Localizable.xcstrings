@@ -9,6 +9,12 @@
             "state" : "translated",
             "value" : "%1$@ / %2$@ h"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ ч"
+          }
         }
       }
     },
@@ -18,6 +24,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "10,000 Hours"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 000 Hours"
           }
         }
       }
@@ -29,12 +41,24 @@
             "state" : "translated",
             "value" : "10,000 Hours!"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 000 часов!"
+          }
         }
       }
     },
     "OK" : {
       "localizations" : {
         "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -49,6 +73,12 @@
             "state" : "translated",
             "value" : "Activity logged"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Была активность"
+          }
         }
       }
     },
@@ -58,6 +88,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "End time is earlier than start time"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время завершения раньше времени начала"
           }
         }
       }
@@ -69,6 +105,12 @@
             "state" : "translated",
             "value" : "Session time"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время сессии"
+          }
         }
       }
     },
@@ -78,6 +120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ percent complete"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнено %@ процента"
           }
         }
       }
@@ -89,6 +137,12 @@
             "state" : "translated",
             "value" : "Home"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Главная"
+          }
         }
       }
     },
@@ -98,6 +152,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Even 1 minute is closer to 10,000 hours than 0"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Даже 1 минута ближе к 10 000 часам, чем 0"
           }
         }
       }
@@ -109,6 +169,12 @@
             "state" : "translated",
             "value" : "Data Unavailable"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные недоступны"
+          }
         }
       }
     },
@@ -118,6 +184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data unavailable. Open the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные недоступны. Откройте приложение."
           }
         }
       }
@@ -129,6 +201,12 @@
             "state" : "translated",
             "value" : "Date"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата"
+          }
         }
       }
     },
@@ -138,6 +216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duration"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность"
           }
         }
       }
@@ -149,6 +233,12 @@
             "state" : "translated",
             "value" : "Current session duration"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность текущей сессии"
+          }
         }
       }
     },
@@ -158,6 +248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Session"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить сессию"
           }
         }
       }
@@ -169,6 +265,12 @@
             "state" : "translated",
             "value" : "No sessions on this day"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За этот день сессий нет"
+          }
         }
       }
     },
@@ -178,6 +280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completed sessions will appear here"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершённые сессии появятся здесь"
           }
         }
       }
@@ -189,6 +297,12 @@
             "state" : "translated",
             "value" : "Close"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
+          }
         }
       }
     },
@@ -198,6 +312,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Sessions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записей нет"
           }
         }
       }
@@ -209,6 +329,12 @@
             "state" : "translated",
             "value" : "Start and stop the timer and track your progress toward 10,000 hours."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запуск и остановка таймера, прогресс к 10 000 часов."
+          }
         }
       }
     },
@@ -218,6 +344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starts the 10,000 Hours timer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускает таймер 10 000 Hours"
           }
         }
       }
@@ -229,6 +361,12 @@
             "state" : "translated",
             "value" : "Tracking"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт отслеживание"
+          }
         }
       }
     },
@@ -238,6 +376,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your changes were saved, but progress didn’t update. It will update the next time you open the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения сохранены, но прогресс не обновился. Он обновится при следующем открытии приложения."
           }
         }
       }
@@ -249,6 +393,12 @@
             "state" : "translated",
             "value" : "Edits the session duration"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить продолжительность"
+          }
         }
       }
     },
@@ -258,6 +408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "History"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История"
           }
         }
       }
@@ -269,6 +425,12 @@
             "state" : "translated",
             "value" : "Calendar"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь"
+          }
         }
       }
     },
@@ -278,6 +440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minutes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минуты"
           }
         }
       }
@@ -289,6 +457,12 @@
             "state" : "translated",
             "value" : "Minutes must be a whole number from 0 to 59"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минуты — целое число от 0 до 59"
+          }
         }
       }
     },
@@ -298,6 +472,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your 10,000 hours and session history will be deleted. This can’t be undone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Накопленные 10 000 часов и история сессий будут удалены. Это действие нельзя отменить."
           }
         }
       }
@@ -360,6 +540,12 @@
             "state" : "translated",
             "value" : "Start"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
         }
       }
     },
@@ -369,6 +555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start Over"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать заново"
           }
         }
       }
@@ -380,6 +572,12 @@
             "state" : "translated",
             "value" : "You can start over only after reaching 10,000 hours"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать заново можно только после 10 000 часов"
+          }
         }
       }
     },
@@ -389,6 +587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start Over?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать заново?"
           }
         }
       }
@@ -400,6 +604,12 @@
             "state" : "translated",
             "value" : "Start Tracking"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать отслеживание времени"
+          }
         }
       }
     },
@@ -409,6 +619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t Load History"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить историю"
           }
         }
       }
@@ -420,6 +636,12 @@
             "state" : "translated",
             "value" : "Couldn’t open the data store. Your saved sessions haven’t been deleted."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть хранилище данных. Сохранённые сессии не удалены."
+          }
         }
       }
     },
@@ -429,6 +651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t access shared storage"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось получить доступ к общему хранилищу"
           }
         }
       }
@@ -440,6 +668,12 @@
             "state" : "translated",
             "value" : "Couldn’t save data. Try again."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить данные. Попробуйте ещё раз."
+          }
         }
       }
     },
@@ -449,6 +683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You can’t add a session for a future date"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нельзя добавить сессию на будущую дату"
           }
         }
       }
@@ -460,6 +700,12 @@
             "state" : "translated",
             "value" : "You can’t edit an active session"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нельзя изменить активную сессию"
+          }
         }
       }
     },
@@ -469,6 +715,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No active session"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет активной сессии"
           }
         }
       }
@@ -480,6 +732,12 @@
             "state" : "translated",
             "value" : "New Duration"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая продолжительность"
+          }
         }
       }
     },
@@ -489,6 +747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Session"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая сессия"
           }
         }
       }
@@ -500,6 +764,12 @@
             "state" : "translated",
             "value" : "Shared storage is unavailable"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общее хранилище недоступно"
+          }
         }
       }
     },
@@ -509,6 +779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stops the 10,000 Hours timer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Останавливает таймер 10 000 Hours"
           }
         }
       }
@@ -520,6 +796,12 @@
             "state" : "translated",
             "value" : "Stop"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить"
+          }
         }
       }
     },
@@ -529,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop Tracking"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить отслеживание времени"
           }
         }
       }
@@ -540,6 +828,12 @@
             "state" : "translated",
             "value" : "Shows progress in full screen"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывает полноэкранный прогресс"
+          }
         }
       }
     },
@@ -549,6 +843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
           }
         }
       }
@@ -560,6 +860,12 @@
             "state" : "translated",
             "value" : "Error"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка"
+          }
         }
       }
     },
@@ -569,6 +875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Try Again"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
           }
         }
       }
@@ -580,6 +892,12 @@
             "state" : "translated",
             "value" : "Shows sessions for this day"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать сессии за день"
+          }
         }
       }
     },
@@ -589,6 +907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Progress: %1$@. Hours completed: %2$lld of %3$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогресс: %@. Завершено часов: %lld из %lld"
           }
         }
       }
@@ -600,6 +924,12 @@
             "state" : "translated",
             "value" : "Duration"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжительность"
+          }
         }
       }
     },
@@ -609,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duration must be at least 1 minute"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжительность должна быть не меньше 1 минуты"
           }
         }
       }
@@ -620,6 +956,12 @@
             "state" : "translated",
             "value" : "A session must be at least 1 minute long"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжительность сессии должна быть не меньше минуты"
+          }
         }
       }
     },
@@ -629,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас"
           }
         }
       }
@@ -640,6 +988,12 @@
             "state" : "translated",
             "value" : "No Sessions Yet"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессий пока нет"
+          }
         }
       }
     },
@@ -649,6 +1003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Session not found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия не найдена"
           }
         }
       }
@@ -660,6 +1020,12 @@
             "state" : "translated",
             "value" : "A session is already running"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сессия уже запущена"
+          }
         }
       }
     },
@@ -669,6 +1035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Value is too large"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком большое значение"
           }
         }
       }
@@ -680,6 +1052,12 @@
             "state" : "translated",
             "value" : "Save"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
+          }
         }
       }
     },
@@ -689,6 +1067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "List"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список"
           }
         }
       }
@@ -700,6 +1084,12 @@
             "state" : "translated",
             "value" : "You’ve reached your goal"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твоя цель достигнута"
+          }
         }
       }
     },
@@ -709,6 +1099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Storage is busy. Try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хранилище занято. Попробуйте ещё раз."
           }
         }
       }
@@ -720,6 +1116,12 @@
             "state" : "translated",
             "value" : "10,000-hour goal reached"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цель 10 000 часов достигнута"
+          }
         }
       }
     },
@@ -729,6 +1131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "10,000-hour goal reached. Start over to continue."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цель 10 000 часов достигнута. Чтобы продолжить, начните заново."
           }
         }
       }
@@ -740,6 +1148,12 @@
             "state" : "translated",
             "value" : "Hours"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часы"
+          }
         }
       }
     },
@@ -749,6 +1163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hours must be a whole number, 0 or more"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часы — целое неотрицательное число"
           }
         }
       }
