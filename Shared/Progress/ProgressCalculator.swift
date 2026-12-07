@@ -46,7 +46,7 @@ nonisolated enum ProgressCalculator {
 nonisolated enum ProgressFormatter {
     /// Процент с двумя знаками после запятой: «12,45%» / «12.45%». Разделители — по локали,
     /// знак процента без пробела, как в макете.
-    static func percent(_ progress: ProgressSnapshot, locale: Locale = .current) -> String {
+    static func percent(_ progress: ProgressSnapshot, locale: Locale = .app) -> String {
         let cappedSeconds = min(progress.totalSeconds, ProgressGoal.targetSeconds)
         let hundredthsOfPercent = cappedSeconds * 10_000 / ProgressGoal.targetSeconds
         let value = Double(hundredthsOfPercent) / 100

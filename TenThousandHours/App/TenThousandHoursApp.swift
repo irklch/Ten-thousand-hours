@@ -17,12 +17,16 @@ struct TenThousandHoursApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let trackingStore {
-                RootView()
-                    .environment(trackingStore)
-            } else {
-                StorageUnavailableView(error: storageError, retry: retry)
+            Group {
+                if let trackingStore {
+                    RootView()
+                        .environment(trackingStore)
+                } else {
+                    StorageUnavailableView(error: storageError, retry: retry)
+                }
             }
+            // Системные контролы (DatePicker) — на языке интерфейса, а не системы.
+            .environment(\.locale, .app)
         }
     }
 

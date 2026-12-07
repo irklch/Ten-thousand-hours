@@ -2,14 +2,14 @@ import Foundation
 
 nonisolated enum SessionDurationFormatter {
     /// Краткая длительность: «2 ч 34 мин» / «2 hr, 34 min». Нулевые единицы не показываются.
-    static func format(_ seconds: Int, locale: Locale = .current) -> String {
+    static func format(_ seconds: Int, locale: Locale = .app) -> String {
         let (hours, minutes) = components(seconds)
         return Duration.seconds(hours * 3_600 + minutes * 60).formatted(
             .units(allowed: [.hours, .minutes], width: .abbreviated, zeroValueUnits: .hide).locale(locale)
         )
     }
 
-    static func spoken(_ seconds: Int, locale: Locale = .current) -> String {
+    static func spoken(_ seconds: Int, locale: Locale = .app) -> String {
         let (hours, minutes) = components(seconds)
         return Duration.seconds(hours * 3_600 + minutes * 60).formatted(
             .units(allowed: [.hours, .minutes], width: .wide, zeroValueUnits: .hide).locale(locale)
@@ -28,7 +28,7 @@ nonisolated enum SessionDateFormatter {
     static func format(
         _ date: Date,
         timeZone: TimeZone = .current,
-        locale: Locale = .current
+        locale: Locale = .app
     ) -> String {
         let day = dayMonthYear(date, timeZone: timeZone, locale: locale)
         let time = date.formatted(
@@ -38,7 +38,7 @@ nonisolated enum SessionDateFormatter {
     }
 
     /// Дата без времени: «9 ноября 2026» / «November 9, 2026».
-    static func dayMonthYear(_ date: Date, timeZone: TimeZone = .current, locale: Locale = .current) -> String {
+    static func dayMonthYear(_ date: Date, timeZone: TimeZone = .current, locale: Locale = .app) -> String {
         let formatter = DateFormatter()
         formatter.locale = locale
         formatter.calendar = gregorian(timeZone)

@@ -73,7 +73,7 @@ final class HistoryCalendarViewModel {
         return SessionDateFormatter.dayMonthYear(
             date,
             timeZone: calendar.calendar.timeZone,
-            locale: calendar.calendar.locale ?? .current
+            locale: calendar.calendar.locale ?? .app
         )
     }
 

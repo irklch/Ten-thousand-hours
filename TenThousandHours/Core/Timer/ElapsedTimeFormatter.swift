@@ -13,7 +13,7 @@ nonisolated enum ElapsedTimeFormatter {
         return String(format: "%02ld:%02ld", minutes, remainder)
     }
 
-    static func spoken(_ seconds: Int, locale: Locale = .current) -> String {
+    static func spoken(_ seconds: Int, locale: Locale = .app) -> String {
         Duration.seconds(max(0, seconds)).formatted(
             .units(allowed: [.hours, .minutes, .seconds], width: .wide).locale(locale)
         )

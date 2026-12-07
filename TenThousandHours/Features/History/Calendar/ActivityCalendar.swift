@@ -42,7 +42,7 @@ nonisolated struct ActivityCalendar: Sendable {
     static func current(timeZone: TimeZone = .current) -> ActivityCalendar {
         let system = Calendar.current
         var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale.current
+        calendar.locale = .app
         calendar.timeZone = timeZone
         calendar.firstWeekday = system.firstWeekday
         return ActivityCalendar(calendar: calendar)
