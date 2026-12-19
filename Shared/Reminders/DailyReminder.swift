@@ -100,11 +100,25 @@ enum DailyReminderScheduler {
         "\(identifierPrefix)\(components.year ?? 0)-\(components.month ?? 0)-\(components.day ?? 0)"
     }
 
-    /// Текст по макету Figma «Notification»; заголовок — название приложения, его показывает система.
+    /// Каждый день получает свой случайный текст; заголовок — название приложения, его показывает система.
     private static func content() -> UNNotificationContent {
         let content = UNMutableNotificationContent()
-        content.body = String(localized: "Даже 1 минута ближе к 10 000 часам, чем 0")
+        content.body = notificationsText.randomElement() ?? ""
         content.sound = .default
         return content
+    }
+
+    /// Варианты текста на языке интерфейса. Каждый — литерал в `String(localized:)`: только так Xcode находит
+    /// строку для String Catalog. Новому варианту нужен перевод в `Localizable.xcstrings`.
+    private static var notificationsText: [String] {
+        [
+            String(localized: "Даже 1 минута ближе к 10 000 часам, чем 0"),
+            String(localized: "Привет. Есть минутка?"),
+            String(localized: "Ещё не вечер. А нет, уже вечер. Найдётся минутка на цель?"),
+            String(localized: "10 000 часов сами себя не накопят!"),
+            String(localized: "Ну, может, хотя бы минутку?"),
+            String(localized: "Можно тебя на минутку?"),
+            String(localized: "Пока ты это читаешь, можно было уже что-то сделать")
+        ]
     }
 }

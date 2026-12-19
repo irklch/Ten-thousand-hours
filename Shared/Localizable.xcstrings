@@ -34,6 +34,22 @@
         }
       }
     },
+    "10 000 часов сами себя не накопят!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10,000 hours won’t log themselves!"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 000 часов сами себя не накопят!"
+          }
+        }
+      }
+    },
     "10 000 часов!" : {
       "localizations" : {
         "en" : {
@@ -258,6 +274,22 @@
         }
       }
     },
+    "Ещё не вечер. А нет, уже вечер. Найдётся минутка на цель?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day is still young. Oh wait, it’s evening already. Got a minute for your goal?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё не вечер. А нет, уже вечер. Найдётся минутка на цель?"
+          }
+        }
+      }
+    },
     "За этот день сессий нет" : {
       "localizations" : {
         "en" : {
@@ -462,6 +494,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Минуты — целое число от 0 до 59"
+          }
+        }
+      }
+    },
+    "Можно тебя на минутку?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can I borrow you for a minute?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно тебя на минутку?"
           }
         }
       }
@@ -757,6 +805,22 @@
         }
       }
     },
+    "Ну, может, хотя бы минутку?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come on, maybe just one minute?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ну, может, хотя бы минутку?"
+          }
+        }
+      }
+    },
     "Общее хранилище недоступно" : {
       "localizations" : {
         "en" : {
@@ -885,6 +949,22 @@
         }
       }
     },
+    "Пока ты это читаешь, можно было уже что-то сделать" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You could have gotten something done while reading this"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока ты это читаешь, можно было уже что-то сделать"
+          }
+        }
+      }
+    },
     "Показать сессии за день" : {
       "localizations" : {
         "en" : {
@@ -897,6 +977,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать сессии за день"
+          }
+        }
+      }
+    },
+    "Привет. Есть минутка?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi there. Got a minute?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Привет. Есть минутка?"
           }
         }
       }
